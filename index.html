@@ -6,7 +6,7 @@
 <title>Ataa Prototype</title>
 <meta name="claude:search" content="A clickable mobile app prototype for a skill-based volunteering service that matches volunteers with local NGOs. Testers tap through onboarding, finding and applying to a matched opportunity, checking in and logging hours, and viewing a digital certificate, plus an NGO web view for approving hours. It looks like a phone screen in a frame beside a list of test tasks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, warm, plain-spoken civic product for all ages
    IDEA: a volunteer's passport — stamps of hours earned
@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#eef0f7,#11142a);--ink:light-dark(#1b1f3b,#e9ebf7);--p:#2b3990;--a:#e8553a;--ok:#1f7a4d;--warn:#a35b00;--card:#fff;--line:#d9dcea;--mut:#5a5f7d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -24,7 +24,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hype
 <style>
 .wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,14px);display:grid;grid-template-columns:minmax(0,1fr) 392px minmax(0,1fr);gap:32px;align-items:start}
 .side h1{font-size:32px;line-height:1.08;margin:0 0 8px}.side p{color:var(--ink);opacity:.8;margin:0 0 14px}
-.tasks{list-style:none;padding:0;margin:0;display:grid;gap:10px}.tasks li button{width:100%;text-align:left;border:1px solid light-dark(#cfd3e6,#2f3460);background:light-dark(#fff,#1a1e3c);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;cursor:pointer;min-height:44px}
+.tasks{list-style:none;padding:0;margin:0;display:grid;gap:10px}.tasks li button{width:100%;text-align:start;border:1px solid light-dark(#cfd3e6,#2f3460);background:light-dark(#fff,#1a1e3c);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;cursor:pointer;min-height:44px}
 .tasks b{display:block}.note{font-size:13px;opacity:.75;margin-top:14px}
 .phone{width:392px;height:820px;border-radius:44px;background:#0d0f1f;padding:14px;box-shadow:0 30px 60px -20px rgba(20,25,70,.45)}
 .scr{width:100%;height:100%;border-radius:32px;background:#f7f7fb;color:#1b1f3b;overflow:hidden;position:relative;display:flex;flex-direction:column}
@@ -44,7 +44,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hype
 .chip{border:2px solid #c9cde3;background:#fff;color:#1b1f3b;border-radius:999px;padding:9px 14px;font:inherit;cursor:pointer;min-height:44px}
 .chip[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
 .chip[aria-pressed=true]::before{content:"✓ "}
-.card{background:#fff;border:1px solid #e1e3ee;border-radius:16px;padding:14px;display:grid;gap:6px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.card{background:#fff;border:1px solid #e1e3ee;border-radius:16px;padding:14px;display:grid;gap:6px;cursor:pointer;text-align:start;font:inherit;color:inherit;width:100%}
 .card h3{margin:0;font-size:1.05em}.meta{font-size:.85em;color:#5a5f7d}
 .why{font-size:.8em;background:#eef0fb;color:var(--p);border-radius:8px;padding:5px 8px}
 .tag{display:inline-block;font-size:.75em;font-weight:700;border-radius:6px;padding:2px 8px}
@@ -59,7 +59,7 @@ input[type=text],textarea,select{font:inherit;font-size:16px;border:2px solid #c
 input[type=range]{width:100%;accent-color:var(--p)}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:.9em}.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--p)}
 .toast{position:absolute;left:14px;right:14px;bottom:76px;background:#1b1f3b;color:#fff;border-radius:12px;padding:12px 14px;display:none;gap:10px;align-items:center;z-index:9}
-.toast.on{display:flex}.toast button{margin-left:auto;background:none;border:0;color:#ffb4a3;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
+.toast.on{display:flex}.toast button{margin-inline-start:auto;background:none;border:0;color:#ffb4a3;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
 .big-ok{width:84px;height:84px;border-radius:50%;background:#dcf2e6;color:var(--ok);display:grid;place-items:center;font-size:44px;margin:24px auto 4px}
 .center{text-align:center}
 .timer{font-size:2.6em;font-weight:700;text-align:center;color:var(--p);font-variant-numeric:tabular-nums}
@@ -70,14 +70,17 @@ input[type=range]{width:100%;accent-color:var(--p)}
 .cert h3{margin:0;color:var(--p);font-size:1.2em}
 .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .ngo{display:none;grid-column:1/-1;background:light-dark(#fff,#1a1e3c);border-radius:18px;padding:20px;border:1px solid light-dark(#d9dcea,#2f3460)}
-.ngo.on{display:block}.ngo table{width:100%;border-collapse:collapse}.ngo th,.ngo td{text-align:left;padding:10px;border-bottom:1px solid light-dark(#e1e3ee,#2f3460)}
-.ngo td.n{text-align:right}
+.ngo.on{display:block}.ngo table{width:100%;border-collapse:collapse}.ngo th,.ngo td{text-align:start;padding:10px;border-bottom:1px solid light-dark(#e1e3ee,#2f3460)}
+.ngo td.n{text-align:end}
+[dir=rtl] .back{transform:scaleX(-1)}
+.langbtn{border:2px solid var(--p);background:none;color:inherit;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;margin-bottom:12px}
 @media(max-width:1100px){.wrap{grid-template-columns:minmax(0,1fr) 392px}.side.r{grid-column:1/-1}}
 @media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.phone{width:100%;max-width:392px;margin:0 auto;height:780px}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em}}
 </style>
 <div class="wrap" id="wrap">
 <div class="side">
+<button class="langbtn" id="langSide">عربي</button>
 <h1>Ataa</h1>
 <p>Interactive prototype (v2, after evaluation) of a skill-based volunteering app that matches volunteers with local NGOs, records hours and issues digital certificates.</p>
 <p class="note">Prototype for TM356 TMA, Fall 26/27. All names, NGOs and numbers are sample data.</p>
@@ -91,6 +94,8 @@ input[type=range]{width:100%;accent-color:var(--p)}
 <p style="margin:0;opacity:.9">Find volunteering that fits your skills, time and area. Earn verified hours and certificates.</p>
 </div>
 <div class="pad">
+<p class="lbl">Language · اللغة</p>
+<div class="chips"><button class="chip" aria-pressed="true" data-lang="en">English</button><button class="chip" aria-pressed="false" data-lang="ar">عربي</button></div>
 <p class="lbl">Text size</p>
 <div class="chips"><button class="chip" aria-pressed="true" data-size="n">Normal</button><button class="chip" aria-pressed="false" data-size="b">Larger</button></div>
 <button class="btn pri" data-go="skills">I want to volunteer</button>
@@ -217,15 +222,7 @@ input[type=range]{width:100%;accent-color:var(--p)}
 <div class="top"><button class="back" data-go="hours" aria-label="Back">←</button><h2>Certificates</h2></div>
 <div class="pad">
 <p id="lock" class="lbl" style="display:none;background:#fff1dc;color:#a35b00;padding:10px;border-radius:10px"></p>
-<div class="cert" id="certCard">
-<div class="lbl">Certificate of Volunteering</div>
-<h3>Mariam Adel</h3>
-<div>completed <b>20 verified hours</b> of community service</div>
-<div class="meta">Teaching · Translation<br>Nour Foundation · Al-Kheir Food Network</div>
-<div class="meta">Issued 6 Dec 2026 · Code ATA-7Q4K-2026</div>
-<svg viewBox="0 0 60 60" width="70" height="70" style="margin:6px auto 0" aria-label="QR verification code"><rect width="60" height="60" fill="#fff"/><g fill="#1b1f3b"><rect x="4" y="4" width="16" height="16"/><rect x="40" y="4" width="16" height="16"/><rect x="4" y="40" width="16" height="16"/><rect x="26" y="8" width="6" height="6"/><rect x="26" y="26" width="8" height="8"/><rect x="40" y="28" width="6" height="6"/><rect x="28" y="44" width="6" height="6"/><rect x="46" y="44" width="8" height="8"/></g><g fill="#fff"><rect x="8" y="8" width="8" height="8"/><rect x="44" y="8" width="8" height="8"/><rect x="8" y="44" width="8" height="8"/></g></svg>
-<div class="lbl">Anyone can check it at ataa.org/verify</div>
-</div>
+<div class="cert" id="certCard"></div>
 <button class="btn pri" id="dl">Download PDF</button>
 <button class="btn sec" id="sh">Share link (e.g. LinkedIn)</button>
 </div>
@@ -262,45 +259,125 @@ input[type=range]{width:100%;accent-color:var(--p)}
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const S={sort:new Set(['Best match']),skills:new Set(),days:new Set(['Sat']),times:new Set(['Morning']),applied:false,shift:'',hours:3,ci:false,t0:0,tick:null,logs:[{a:'Homework club',n:'Nour Foundation',d:'29 Nov',h:3,s:'ok'},{a:'Translating leaflets',n:'Al-Kheir Food Network',d:'22 Nov',h:6,s:'ok'},{a:'English conversation',n:'Nour Foundation',d:'15 Nov',h:8,s:'ok'}]};
+let lang='en';try{lang=localStorage.getItem('ataa-lang')||'en'}catch(e){}
+const L=(en,ar)=>lang==='ar'?ar:en;
+const AR={
+'Ataa':'عطاء',
+'Interactive prototype (v2, after evaluation) of a skill-based volunteering app that matches volunteers with local NGOs, records hours and issues digital certificates.':'نموذج تفاعلي (الإصدار 2 بعد التقييم) لتطبيق تطوع يعتمد على المهارات، يربط المتطوعين بالجمعيات الأهلية القريبة، ويسجّل الساعات ويُصدر شهادات رقمية.',
+'Prototype for TM356 TMA, Fall 26/27. All names, NGOs and numbers are sample data.':'نموذج لواجب TM356، خريف 26/27. كل الأسماء والجمعيات والأرقام بيانات تجريبية.',
+'Give your skills to your community':'قدّم مهاراتك لمجتمعك',
+'Find volunteering that fits your skills, time and area. Earn verified hours and certificates.':'اعثر على فرص تطوع تناسب مهاراتك ووقتك ومنطقتك، واحصل على ساعات وشهادات موثّقة.',
+'Text size':'حجم الخط','Normal':'عادي','Larger':'أكبر',
+'I want to volunteer':'أريد أن أتطوع','I represent an NGO (web)':'أمثّل جمعية أهلية (موقع الويب)',
+'No account needed to browse. You can change everything later.':'لا تحتاج إلى حساب للتصفح، ويمكنك تغيير كل شيء لاحقًا.',
+'Your skills':'مهاراتك','Step 1 of 3 · Choose at least one':'الخطوة 1 من 3 · اختر مهارة واحدة على الأقل','Next':'التالي',
+'When and where':'متى وأين','Step 2 of 3':'الخطوة 2 من 3','Days you are free':'الأيام المتاحة لك','Time of day':'الوقت من اليوم','Your area':'منطقتك',
+'Nasr City, Cairo':'مدينة نصر، القاهرة','Heliopolis, Cairo':'مصر الجديدة، القاهرة','Maadi, Cairo':'المعادي، القاهرة','Dokki, Giza':'الدقي، الجيزة',
+'Maximum distance:':'أقصى مسافة:',
+'Your privacy':'خصوصيتك','Step 3 of 3':'الخطوة 3 من 3','What we share, and when':'ما الذي نشاركه، ومتى',
+'NGOs only see your first name and skills. Your phone number is shared only with an NGO after you apply and only if you agree. Your exact location is never shared.':'الجمعيات ترى اسمك الأول ومهاراتك فقط. لا نشارك رقم هاتفك إلا مع الجمعية التي تتقدم إليها وبموافقتك. ولا نشارك موقعك الدقيق أبدًا.',
+'Show my profile to NGOs looking for my skills':'اعرض ملفي للجمعيات التي تبحث عن مهاراتي','Send me reminders by SMS (optional)':'أرسل لي تذكيرات برسائل SMS (اختياري)',
+'Show my matches':'اعرض الفرص المناسبة لي','Matches for you':'فرص مناسبة لك','Search by NGO or activity':'ابحث باسم الجمعية أو النشاط',
+'Opportunity':'فرصة تطوع','Review and apply':'راجع وتقدّم','Choose a shift':'اختر الموعد','Message to the NGO (optional)':'رسالة إلى الجمعية (اختياري)',
+'e.g. I have taught English for 2 years':'مثال: درّست الإنجليزية لمدة سنتين',
+'I agree to share my name and phone number with this NGO so they can contact me':'أوافق على مشاركة اسمي ورقم هاتفي مع هذه الجمعية للتواصل معي',
+'Send application':'أرسل الطلب','You can withdraw at any time from “My activities”.':'يمكنك سحب طلبك في أي وقت من “أنشطتي”.',
+'Application sent':'تم إرسال الطلب','The NGO usually replies within 2 days. We will notify you.':'عادةً ترد الجمعية خلال يومين، وسنرسل لك إشعارًا.',
+'See my activities':'اعرض أنشطتي','Add to my calendar':'أضف إلى التقويم','Back to matches':'العودة إلى الفرص',
+'My activities':'أنشطتي',"Today's activity":'نشاط اليوم','Saturday reading class':'حصة القراءة يوم السبت',
+'Nour Foundation · Nasr City branch · 10:00–13:00':'مؤسسة نور · فرع مدينة نصر · من 10:00 إلى 13:00',
+'Forgot to check in? You can enter your hours manually after the activity.':'نسيت تسجيل الحضور؟ يمكنك إدخال ساعاتك يدويًا بعد النشاط.',
+'Enter hours manually':'أدخل الساعات يدويًا','Confirm your hours':'أكّد ساعاتك','Check the hours before sending them to the NGO for approval.':'راجع الساعات قبل إرسالها إلى الجمعية للاعتماد.',
+'hours':'ساعات','More than 8 hours in one day looks unusual. Please check.':'أكثر من 8 ساعات في يوم واحد أمر غير معتاد، من فضلك تأكد.',
+'What did you do? (optional)':'ماذا فعلت؟ (اختياري)','Read stories with 12 children, helped with homework.':'قرأت قصصًا مع 12 طفلًا وساعدت في الواجبات.',
+'Send to NGO for approval':'أرسل إلى الجمعية للاعتماد','My hours':'ساعاتي','Total approved':'إجمالي الساعات المعتمدة','View my certificates':'اعرض شهاداتي',
+'Certificates':'الشهادات','Download PDF':'تنزيل PDF','Share link (e.g. LinkedIn)':'مشاركة الرابط على LinkedIn','Undo':'تراجع','Matches':'الفرص',
+'Test task scenarios':'سيناريوهات مهام الاختبار',
+'Task 1 · Set up your profile':'المهمة 1 · أنشئ ملفك','Add Teaching and Translation, free on Saturdays, Nasr City.':'أضف التدريس والترجمة، متاح أيام السبت، مدينة نصر.',
+'Task 2 · Find and apply':'المهمة 2 · ابحث وتقدّم','Apply to the best match for Saturday morning.':'تقدّم لأنسب فرصة صباح السبت.',
+'Task 3 · Log your hours':'المهمة 3 · سجّل ساعاتك','Check in, finish, confirm 3 hours.':'سجّل الحضور، ثم الانصراف، وأكّد 3 ساعات.',
+'Task 4 · Get your certificate':'المهمة 4 · احصل على شهادتك','Open and download your 20-hour certificate.':'افتح شهادة الـ 20 ساعة ونزّلها.',
+'NGO web view':'واجهة الجمعية على الويب','Approve hours submitted by volunteers.':'اعتمد الساعات التي أرسلها المتطوعون.',
+'Each button resets the prototype to the start of that task.':'كل زر يعيد النموذج إلى بداية المهمة.',
+'Nour Foundation · NGO dashboard (web)':'مؤسسة نور · لوحة الجمعية (ويب)','Back to volunteer app':'العودة إلى تطبيق المتطوع',
+"Hours waiting for your approval. Approving updates the volunteer's record and certificate progress.":'ساعات في انتظار اعتمادك. الاعتماد يحدّث سجل المتطوع وتقدّمه نحو الشهادة.',
+'Volunteer':'المتطوع','Activity':'النشاط','Date':'التاريخ','Hours':'الساعات','Action':'الإجراء',
+'Back':'رجوع','Less time':'وقت أقل','More time':'وقت أكثر','Search opportunities':'ابحث في الفرص','Maximum distance in km':'أقصى مسافة بالكيلومتر'
+};
+const CH={'Teaching':'التدريس','Translation':'الترجمة','First aid':'الإسعافات الأولية','IT support':'الدعم التقني','Cooking':'الطبخ','Driving':'القيادة','Graphic design':'التصميم الجرافيكي','Elderly care':'رعاية كبار السن','Accounting':'المحاسبة','Photography':'التصوير',
+'Sat':'السبت','Sun':'الأحد','Mon':'الاثنين','Tue':'الثلاثاء','Wed':'الأربعاء','Thu':'الخميس','Fri':'الجمعة','Morning':'صباحًا','Afternoon':'ظهرًا','Evening':'مساءً','Best match':'الأنسب','Nearest':'الأقرب','This week':'هذا الأسبوع'};
+const C=x=>L(x,CH[x]||x);
+const S={sort:new Set(['Best match']),skills:new Set(),days:new Set(['Sat']),times:new Set(['Morning']),applied:false,shift:0,hours:3,ci:false,t0:0,tick:null,view:'welcome',
+logs:[{a:'Homework club',aa:'نادي الواجبات',n:'Nour Foundation',na:'مؤسسة نور',d:'29 Nov',da:'29 نوفمبر',h:3,s:'ok'},{a:'Translating leaflets',aa:'ترجمة منشورات',n:'Al-Kheir Food Network',na:'شبكة الخير للغذاء',d:'22 Nov',da:'22 نوفمبر',h:6,s:'ok'},{a:'English conversation',aa:'محادثة باللغة الإنجليزية',n:'Nour Foundation',na:'مؤسسة نور',d:'15 Nov',da:'15 نوفمبر',h:8,s:'ok'}]};
 const SK=['Teaching','Translation','First aid','IT support','Cooking','Driving','Graphic design','Elderly care','Accounting','Photography'];
-const OPP=[{id:1,t:'Saturday reading class for children',n:'Nour Foundation',a:'Nasr City · 2.1 km',d:'Sat 12 Dec · 10:00–13:00',sk:['Teaching'],sp:3,m:96,why:'Teaching · Saturdays · 2.1 km',acc:'Ground floor, step-free entrance',ds:'Help children aged 7–11 practise reading in Arabic and English. Books and a short guide are provided.',km:2.1,wk:true,sh:['Sat 12 Dec 10:00–13:00','Sat 19 Dec 10:00–13:00']},
-{id:2,t:'Translate food-aid guides into English',n:'Al-Kheir Food Network',a:'Remote',d:'Flexible · about 4 hours',sk:['Translation'],sp:5,m:88,why:'Translation · remote · flexible',acc:'Online, from home',ds:'Translate three short guides that explain how families can receive food aid. Work from home at your own pace.',km:0,wk:true,sh:['This week (flexible)']},
-{id:3,t:'Computer basics for seniors',n:'Hope Seniors Home',a:'Heliopolis · 6.8 km',d:'Sun 13 Dec · 17:00–19:00',sk:['IT support','Teaching'],sp:2,m:71,why:'Teaching · 6.8 km (outside your 5 km)',acc:'Lift available',ds:'Teach older adults how to use WhatsApp, video calls and online services. Patience matters more than experience.',km:6.8,wk:false,sh:['Sun 13 Dec 17:00–19:00']}];
-let cur=OPP[0],history=[];
-function go(id){hideT();$$('.view').forEach(v=>v.classList.toggle('on',v.id===id));const tabs=['home','acts','hours','cert'];$('#nav').hidden=!S.done;$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));if(id==='acts')renderActs();if(id==='hours')renderHours();if(id==='home')renderList();if(id==='cert')renderCert();const v=$('#'+id);v.scrollTop=0}
-function toast(t,undo){$('#toastT').textContent=t;const b=$('#toastB');b.hidden=!undo;b.onclick=()=>{undo();hideT()};$('#toast').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(hideT,undo?6000:2600)}
+const OPP=[
+{id:1,t:'Saturday reading class for children',ta:'حصة قراءة للأطفال يوم السبت',n:'Nour Foundation',na:'مؤسسة نور',a:'Nasr City · 2.1 km',aa:'مدينة نصر · 2.1 كم',d:'Sat 12 Dec · 10:00–13:00',da:'السبت 12 ديسمبر · من 10:00 إلى 13:00',sk:['Teaching'],sp:3,m:96,why:'Teaching · Saturdays · 2.1 km',wa:'التدريس · أيام السبت · 2.1 كم',acc:'Ground floor, step-free entrance',ac:'دور أرضي، مدخل بدون سلالم',ds:'Help children aged 7–11 practise reading in Arabic and English. Books and a short guide are provided.',dsa:'ساعد أطفالًا من سن 7 إلى 11 سنة على التدرّب على القراءة بالعربية والإنجليزية. الكتب ودليل قصير متوفرون.',km:2.1,wk:true,sh:['Sat 12 Dec 10:00–13:00','Sat 19 Dec 10:00–13:00'],sha:['السبت 12 ديسمبر من 10:00 إلى 13:00','السبت 19 ديسمبر من 10:00 إلى 13:00']},
+{id:2,t:'Translate food-aid guides into English',ta:'ترجمة أدلة المساعدات الغذائية إلى الإنجليزية',n:'Al-Kheir Food Network',na:'شبكة الخير للغذاء',a:'Remote',aa:'عن بُعد',d:'Flexible · about 4 hours',da:'وقت مرن · حوالي 4 ساعات',sk:['Translation'],sp:5,m:88,why:'Translation · remote · flexible',wa:'الترجمة · عن بُعد · وقت مرن',acc:'Online, from home',ac:'أونلاين من البيت',ds:'Translate three short guides that explain how families can receive food aid. Work from home at your own pace.',dsa:'ترجم ثلاثة أدلة قصيرة تشرح للأسر كيفية الحصول على المساعدات الغذائية. اعمل من البيت بالسرعة التي تناسبك.',km:0,wk:true,sh:['This week (flexible)'],sha:['هذا الأسبوع (وقت مرن)']},
+{id:3,t:'Computer basics for seniors',ta:'أساسيات الكمبيوتر لكبار السن',n:'Hope Seniors Home',na:'دار الأمل لكبار السن',a:'Heliopolis · 6.8 km',aa:'مصر الجديدة · 6.8 كم',d:'Sun 13 Dec · 17:00–19:00',da:'الأحد 13 ديسمبر · من 17:00 إلى 19:00',sk:['IT support','Teaching'],sp:2,m:71,why:'Teaching · 6.8 km (outside your 5 km)',wa:'التدريس · 6.8 كم (أبعد من 5 كم)',acc:'Lift available',ac:'يوجد مصعد',ds:'Teach older adults how to use WhatsApp, video calls and online services. Patience matters more than experience.',dsa:'علّم كبار السن استخدام واتساب ومكالمات الفيديو والخدمات الإلكترونية. الصبر أهم من الخبرة.',km:6.8,wk:false,sh:['Sun 13 Dec 17:00–19:00'],sha:['الأحد 13 ديسمبر من 17:00 إلى 19:00']}];
+let cur=OPP[0];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function applyStatic(){
+  const w=document.createTreeWalker($('#wrap'),NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){if(n.__en===undefined)n.__en=n.nodeValue;const k=n.__en.trim();if(!k)continue;const tr=AR[k];if(tr===undefined)continue;n.nodeValue=lang==='ar'?n.__en.replace(k,tr):n.__en}
+  $$('#wrap [placeholder],#wrap [aria-label]').forEach(e=>{for(const at of ['placeholder','aria-label']){if(!e.hasAttribute(at))continue;const key='__'+at;if(e[key]===undefined)e[key]=e.getAttribute(at);const tr=AR[e[key]];if(tr)e.setAttribute(at,lang==='ar'?tr:e[key])}});
+  $$('#area option').forEach(o=>{if(o.__en===undefined)o.__en=o.textContent;o.textContent=L(o.__en,AR[o.__en]||o.__en)});
+}
+function setLang(l){lang=l;try{localStorage.setItem('ataa-lang',l)}catch(e){}
+  document.documentElement.lang=l;$('#wrap').dir=l==='ar'?'rtl':'ltr';document.title=L('Ataa Prototype','نموذج عطاء');
+  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));$('#langSide').textContent=L('عربي','English');
+  renderChips();renderList();renderDetail();renderApply(true);renderActs();renderHours();renderCert();renderNgo();
+  $('#kmv').textContent=$('#km').value+L(' km',' كم');
+  if(!S.ci){$('#ciState').textContent=L('You are not checked in yet.','لم تسجّل حضورك بعد.');$('#ciBtn').textContent=L('Check in now','سجّل الحضور الآن')}else{$('#ciState').textContent=L('Checked in at 10:02 · location confirmed near Nour, Nasr City','سجّلت الحضور 10:02 · تم تأكيد الموقع بالقرب من مؤسسة نور، مدينة نصر');$('#ciBtn').textContent=L('Check out','سجّل الانصراف')}
+  if(S.app)$('#appliedTxt').textContent=L(S.app.o.n,S.app.o.na)+' · '+L(S.app.o.sh[S.app.sh],S.app.o.sha[S.app.sh]);
+  applyStatic();
+}
+function go(id){hideT();S.view=id;$$('.view').forEach(v=>v.classList.toggle('on',v.id===id));$('#nav').hidden=!S.done;$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));if(id==='acts')renderActs();if(id==='hours')renderHours();if(id==='home')renderList();if(id==='cert')renderCert();$('#'+id).scrollTop=0}
+function toast(en,ar,undo){$('#toastT').textContent=L(en,ar);const b=$('#toastB');b.hidden=!undo;b.textContent=L('Undo','تراجع');b.onclick=()=>{undo();hideT()};$('#toast').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(hideT,undo?6000:2600)}
 function hideT(){$('#toast').classList.remove('on')}
-function chips(el,items,set,multi,cb){el.innerHTML=items.map(x=>`<button class="chip" aria-pressed="${set.has(x)}">${x}</button>`).join('');el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const x=c.textContent.replace('✓ ','');if(multi){set.has(x)?set.delete(x):set.add(x)}else{set.clear();set.add(x)}chips(el,items,set,multi,cb);cb&&cb()})}
-chips($('#skillChips'),SK,S.skills,true,()=>{$('#skNext').disabled=!S.skills.size});
-chips($('#dayChips'),['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],S.days,true);
-chips($('#timeChips'),['Morning','Afternoon','Evening'],S.times,true);
-chips($('#sortChips'),['Best match','Nearest','This week'],S.sort,false,()=>renderList());
-$('#km').oninput=e=>$('#kmv').textContent=e.target.value+' km';
+function chips(el,items,set,multi,cb,label){if(!el)return;el.innerHTML=items.map((x,i)=>`<button class="chip" data-v="${i}" aria-pressed="${set.has(x)}">${esc(label?label(x,i):C(x))}</button>`).join('');el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const x=items[c.dataset.v];if(multi){set.has(x)?set.delete(x):set.add(x)}else{set.clear();set.add(x)}chips(el,items,set,multi,cb,label);cb&&cb()})}
+function renderChips(){
+  chips($('#skillChips'),SK,S.skills,true,()=>{$('#skNext').disabled=!S.skills.size});$('#skNext').disabled=!S.skills.size;
+  chips($('#dayChips'),['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],S.days,true);
+  chips($('#timeChips'),['Morning','Afternoon','Evening'],S.times,true);
+  chips($('#sortChips'),['Best match','Nearest','This week'],S.sort,false,()=>renderList());
+}
+$('#km').oninput=e=>$('#kmv').textContent=e.target.value+L(' km',' كم');
 $$('[data-size]').forEach(b=>b.onclick=()=>{$$('[data-size]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#phone').classList.toggle('big',b.dataset.size==='b')});
+$$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+$('#langSide').onclick=()=>setLang(lang==='ar'?'en':'ar');
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!g.disabled){if(g.hasAttribute('data-done')){S.done=true;if(!S.skills.size){S.skills.add('Teaching')}}go(g.dataset.go)}const t=e.target.closest('[data-tab]');if(t)go(t.dataset.tab)});
-function renderList(){const q=$('#q').value.toLowerCase(),m=[...S.sort][0];let L=OPP.filter(o=>(o.t+o.n).toLowerCase().includes(q)&&(m!=='This week'||o.wk));L=L.slice().sort((a,b)=>m==='Nearest'?a.km-b.km:b.m-a.m);$('#list').innerHTML=L.map(o=>`<button class="card" data-o="${o.id}"><div class="row"><h3>${o.t}</h3><span class="tag ${o.m>90?'t-new':'t-pen'}">${o.m}%</span></div><div class="meta">${o.n} · ${o.a}</div><div class="meta">${o.d}</div><div class="why">Why this match: ${o.why}</div></button>`).join('')||'<p class="lbl">No opportunities match your search. Try another word.</p>';$$('[data-o]').forEach(c=>c.onclick=()=>{cur=OPP.find(o=>o.id==c.dataset.o);renderDetail();go('detail')})}
+function renderList(){const q=$('#q').value.toLowerCase(),m=[...S.sort][0];let A=OPP.filter(o=>(o.t+o.n+o.ta+o.na).toLowerCase().includes(q)&&(m!=='This week'||o.wk));A=A.slice().sort((a,b)=>m==='Nearest'?a.km-b.km:b.m-a.m);
+  $('#list').innerHTML=A.map(o=>`<button class="card" data-o="${o.id}"><div class="row"><h3>${esc(L(o.t,o.ta))}</h3><span class="tag ${o.m>90?'t-new':'t-pen'}">${o.m}%</span></div><div class="meta">${esc(L(o.n,o.na))} · ${esc(L(o.a,o.aa))}</div><div class="meta">${esc(L(o.d,o.da))}</div><div class="why">${L('Why this match: ','لماذا تناسبك: ')}${esc(L(o.why,o.wa))}</div></button>`).join('')||`<p class="lbl">${L('No opportunities match your search. Try another word.','لا توجد فرص تطابق بحثك. جرّب كلمة أخرى.')}</p>`;
+  $$('[data-o]').forEach(c=>c.onclick=()=>{cur=OPP.find(o=>o.id==c.dataset.o);renderDetail();go('detail')})}
 $('#q').oninput=renderList;
-function renderDetail(){const o=cur;$('#detailBody').innerHTML=`<h2 style="margin:0">${o.t}</h2><div class="meta">${o.n} · verified NGO ✓</div><div class="card" style="cursor:default"><div>📅 ${o.d}</div><div>📍 ${o.a}</div><div>♿ ${o.acc}</div><div>👥 ${o.sp} places left</div></div><p class="lbl">Skills needed</p><div class="chips">${o.sk.map(s=>`<span class="tag t-ok" style="font-size:.85em;padding:6px 10px">${s}</span>`).join('')}</div><p style="margin:0">${o.ds}</p><button class="btn pri" id="toApply">Apply for this</button><button class="btn sec" id="save">Save for later</button>`;$('#toApply').onclick=()=>{renderApply();go('apply')};$('#save').onclick=()=>toast('Saved to My activities')}
-function renderApply(){const o=cur;S.shift=o.sh[0];$('#applySum').innerHTML=`<h3>${o.t}</h3><div class="meta">${o.n} · ${o.a}</div>`;const set=new Set([S.shift]);chips($('#shiftChips'),o.sh,set,false,()=>S.shift=[...set][0]);$('#share').checked=false;$('#send').disabled=true}
+function renderDetail(){const o=cur;$('#detailBody').innerHTML=`<h2 style="margin:0">${esc(L(o.t,o.ta))}</h2><div class="meta">${esc(L(o.n,o.na))} · ${L('verified NGO ✓','جمعية موثّقة ✓')}</div><div class="card" style="cursor:default"><div>📅 ${esc(L(o.d,o.da))}</div><div>📍 ${esc(L(o.a,o.aa))}</div><div>♿ ${esc(L(o.acc,o.ac))}</div><div>👥 ${o.sp} ${L('places left','أماكن متبقية')}</div></div><p class="lbl">${L('Skills needed','المهارات المطلوبة')}</p><div class="chips">${o.sk.map(s=>`<span class="tag t-ok" style="font-size:.85em;padding:6px 10px">${esc(C(s))}</span>`).join('')}</div><p style="margin:0">${esc(L(o.ds,o.dsa))}</p><button class="btn pri" id="toApply">${L('Apply for this','تقدّم لهذه الفرصة')}</button><button class="btn sec" id="save">${L('Save for later','احفظ لوقت لاحق')}</button>`;
+  $('#toApply').onclick=()=>{renderApply();go('apply')};$('#save').onclick=()=>toast('Saved to My activities','تم الحفظ في أنشطتي')}
+function renderApply(keep){const o=cur;if(!keep)S.shift=0;$('#applySum').innerHTML=`<h3>${esc(L(o.t,o.ta))}</h3><div class="meta">${esc(L(o.n,o.na))} · ${esc(L(o.a,o.aa))}</div>`;const set=new Set([o.sh[S.shift]||o.sh[0]]);chips($('#shiftChips'),o.sh,set,false,()=>S.shift=o.sh.indexOf([...set][0]),(x,i)=>L(o.sh[i],o.sha[i]));if(!keep){$('#share').checked=false;$('#send').disabled=true}}
 $('#share').onchange=e=>$('#send').disabled=!e.target.checked;
-$('#send').onclick=()=>{S.applied=true;S.app={o:cur,sh:S.shift};$('#appliedTxt').textContent=`${cur.n} · ${S.shift}`;go('applied')};
-$('#cal').onclick=()=>toast('Added to your calendar');
-function renderActs(){const a=S.app||{o:OPP[0],sh:OPP[0].sh[0]};$('#actsBody').innerHTML=`<p class="lbl">Upcoming</p><div class="card" style="cursor:default"><div class="row"><h3>Saturday reading class</h3><span class="tag t-ok">Confirmed</span></div><div class="meta">Nour Foundation · Today 10:00–13:00</div><button class="btn pri" data-go="checkin">Check in</button></div>${S.applied?`<div class="card" style="cursor:default" id="pendCard"><div class="row"><h3>${a.o.t}</h3><span class="tag t-pen">Waiting for NGO</span></div><div class="meta">${a.o.n} · ${a.sh}</div><button class="btn ghost" id="wd">Withdraw application</button></div>`:''}`;const w=$('#wd');if(w)w.onclick=()=>{const keep=S.app;S.applied=false;renderActs();toast('Application withdrawn',()=>{S.applied=true;S.app=keep;renderActs()})}}
+$('#send').onclick=()=>{S.applied=true;S.app={o:cur,sh:S.shift};$('#appliedTxt').textContent=L(cur.n,cur.na)+' · '+L(cur.sh[S.shift],cur.sha[S.shift]);go('applied')};
+$('#cal').onclick=()=>toast('Added to your calendar','تمت الإضافة إلى التقويم');
+function renderActs(){const a=S.app;$('#actsBody').innerHTML=`<p class="lbl">${L('Upcoming','القادمة')}</p><div class="card" style="cursor:default"><div class="row"><h3>${L('Saturday reading class','حصة القراءة يوم السبت')}</h3><span class="tag t-ok">${L('Confirmed','مؤكد')}</span></div><div class="meta">${L('Nour Foundation · Today 10:00–13:00','مؤسسة نور · اليوم من 10:00 إلى 13:00')}</div><button class="btn pri" data-go="checkin">${L('Check in','سجّل الحضور')}</button></div>${S.applied&&a?`<div class="card" style="cursor:default"><div class="row"><h3>${esc(L(a.o.t,a.o.ta))}</h3><span class="tag t-pen">${L('Waiting for NGO','في انتظار الجمعية')}</span></div><div class="meta">${esc(L(a.o.n,a.o.na))} · ${esc(L(a.o.sh[a.sh],a.o.sha[a.sh]))}</div><button class="btn ghost" id="wd">${L('Withdraw application','اسحب الطلب')}</button></div>`:''}`;
+  const w=$('#wd');if(w)w.onclick=()=>{S.applied=false;renderActs();toast('Application withdrawn','تم سحب الطلب',()=>{S.applied=true;renderActs()})}}
 function fmt(s){const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');return h+':'+m+':'+x}
-$('#ciBtn').onclick=()=>{if(!S.ci){S.ci=true;S.t0=Date.now()-(2*3600+58*60)*1000;$('#ciState').textContent='Checked in at 10:02 · location confirmed near Nour, Nasr City';$('#ciBtn').textContent='Check out';S.tick=setInterval(()=>$('#timer').textContent=fmt(Math.floor((Date.now()-S.t0)/1000)),1000);$('#timer').textContent=fmt(2*3600+58*60);toast('Checked in. Enjoy your activity!')}else{clearInterval(S.tick);S.ci=false;$('#ciBtn').textContent='Check in now';S.hours=3;$('#hv').textContent='3.0';go('confirmH')}};
-$('#manual').onclick=()=>{S.hours=3;$('#hv').textContent='3.0';go('confirmH')};
+$('#ciBtn').onclick=()=>{if(!S.ci){S.ci=true;S.t0=Date.now()-(2*3600+58*60)*1000;$('#ciState').textContent=L('Checked in at 10:02 · location confirmed near Nour, Nasr City','سجّلت الحضور 10:02 · تم تأكيد الموقع بالقرب من مؤسسة نور، مدينة نصر');$('#ciBtn').textContent=L('Check out','سجّل الانصراف');S.tick=setInterval(()=>$('#timer').textContent=fmt(Math.floor((Date.now()-S.t0)/1000)),1000);$('#timer').textContent=fmt(2*3600+58*60);toast('Checked in. Enjoy your activity!','تم تسجيل الحضور. استمتع بنشاطك!')}else{clearInterval(S.tick);S.ci=false;$('#ciBtn').textContent=L('Check in now','سجّل الحضور الآن');setH(3);go('confirmH')}};
+$('#manual').onclick=()=>{setH(3);go('confirmH')};
 function setH(v){S.hours=Math.max(.5,Math.min(12,v));$('#hv').textContent=S.hours.toFixed(1);$('#hwarn').style.display=S.hours>8?'block':'none'}
 $('#hm').onclick=()=>setH(S.hours-.5);$('#hp').onclick=()=>setH(S.hours+.5);
-$('#sendH').onclick=()=>{S.logs.unshift({a:'Saturday reading class',n:'Nour Foundation',d:'Today',h:S.hours,s:'pen'});go('hours');toast('Sent. Nour will approve your hours soon.')};
-function renderHours(){const ok=S.logs.filter(l=>l.s==='ok').reduce((a,l)=>a+l.h,0);$('#tot').textContent=ok+' h';$('#totBar').style.width=Math.min(100,ok/20*100)+'%';$('#totTxt').textContent=ok>=20?'Certificate unlocked! 🎉':`${20-ok} more approved hours to your 20-hour certificate`;$('#logList').innerHTML=S.logs.map(l=>`<div class="card" style="cursor:default"><div class="row"><b>${l.a}</b><span>${l.h} h</span></div><div class="row meta"><span>${l.n} · ${l.d}</span><span class="tag ${l.s==='ok'?'t-ok':'t-pen'}">${l.s==='ok'?'Approved':'Waiting approval'}</span></div></div>`).join('')}
-function renderCert(){const ok=S.logs.filter(l=>l.s==='ok').reduce((a,l)=>a+l.h,0),lk=ok<20;$('#lock').style.display=lk?'block':'none';$('#lock').textContent=`Preview: this certificate unlocks at 20 approved hours. You have ${ok}.`;$('#certCard').style.opacity=lk?.45:1;$('#dl').disabled=lk;$('#sh').disabled=lk}
-$('#dl').onclick=()=>toast('Certificate saved as PDF (prototype)');$('#sh').onclick=()=>toast('Share link copied (prototype)');
-function renderNgo(){$('#ngoRows').innerHTML=S.logs.filter(l=>l.s==='pen').concat(S.extra||[]).map((l,i)=>`<tr><td>Mariam A.</td><td>${l.a}</td><td>${l.d}</td><td class="n">${l.h}</td><td><button class="btn pri" data-ap="${i}" style="min-height:44px">Approve</button> <button class="btn ghost" data-q="${i}" style="min-height:44px">Query</button></td></tr>`).join('')||'<tr><td colspan="5">Nothing waiting. Ask a volunteer to log hours in Task 3 first.</td></tr>';$$('[data-ap]').forEach(b=>b.onclick=()=>{const p=S.logs.filter(l=>l.s==='pen')[b.dataset.ap];if(p)p.s='ok';renderNgo();toast('Hours approved')});$$('[data-q]').forEach(b=>b.onclick=()=>toast('Question sent to volunteer'))}
+$('#sendH').onclick=()=>{S.logs.unshift({a:'Saturday reading class',aa:'حصة القراءة يوم السبت',n:'Nour Foundation',na:'مؤسسة نور',d:'Today',da:'اليوم',h:S.hours,s:'pen'});go('hours');toast('Sent. Nour will approve your hours soon.','تم الإرسال. ستعتمد مؤسسة نور ساعاتك قريبًا.')};
+const okH=()=>S.logs.filter(l=>l.s==='ok').reduce((a,l)=>a+l.h,0);
+function renderHours(){const ok=okH();$('#tot').textContent=ok+L(' h',' ساعة');$('#totBar').style.width=Math.min(100,ok/20*100)+'%';$('#totTxt').textContent=ok>=20?L('Certificate unlocked! 🎉','تم فتح الشهادة! 🎉'):L(`${20-ok} more approved hours to your 20-hour certificate`,`باقي ${20-ok} ساعات معتمدة على شهادة الـ 20 ساعة`);
+  $('#logList').innerHTML=S.logs.map(l=>`<div class="card" style="cursor:default"><div class="row"><b>${esc(L(l.a,l.aa))}</b><span>${l.h} ${L('h','ساعة')}</span></div><div class="row meta"><span>${esc(L(l.n,l.na))} · ${esc(L(l.d,l.da))}</span><span class="tag ${l.s==='ok'?'t-ok':'t-pen'}">${l.s==='ok'?L('Approved','معتمدة'):L('Waiting approval','في انتظار الاعتماد')}</span></div></div>`).join('')}
+function renderCert(){const ok=okH(),lk=ok<20;
+  $('#certCard').innerHTML=`<div class="lbl">${L('Certificate of Volunteering','شهادة تطوع')}</div><h3>${L('Mariam Adel','مريم عادل')}</h3><div>${L('completed <b>20 verified hours</b> of community service','أتمّت <b>20 ساعة موثّقة</b> من خدمة المجتمع')}</div><div class="meta">${L('Teaching · Translation','التدريس · الترجمة')}<br>${L('Nour Foundation · Al-Kheir Food Network','مؤسسة نور · شبكة الخير للغذاء')}</div><div class="meta">${L('Issued 6 Dec 2026 · Code ATA-7Q4K-2026','صدرت في 6 ديسمبر 2026<br>كود التحقق: <span dir="ltr" style="white-space:nowrap">ATA-7Q4K-2026</span>')}</div><svg viewBox="0 0 60 60" width="70" height="70" style="margin:6px auto 0" aria-label="QR"><rect width="60" height="60" fill="#fff"/><g fill="#1b1f3b"><rect x="4" y="4" width="16" height="16"/><rect x="40" y="4" width="16" height="16"/><rect x="4" y="40" width="16" height="16"/><rect x="26" y="8" width="6" height="6"/><rect x="26" y="26" width="8" height="8"/><rect x="40" y="28" width="6" height="6"/><rect x="28" y="44" width="6" height="6"/><rect x="46" y="44" width="8" height="8"/></g><g fill="#fff"><rect x="8" y="8" width="8" height="8"/><rect x="44" y="8" width="8" height="8"/><rect x="8" y="44" width="8" height="8"/></g></svg><div class="lbl">${L('Anyone can check it at ataa.org/verify','يمكن لأي شخص التحقق منها على ataa.org/verify')}</div>`;
+  $('#lock').style.display=lk?'block':'none';$('#lock').textContent=L(`Preview: this certificate unlocks at 20 approved hours. You have ${ok}.`,`معاينة: تُفتح هذه الشهادة عند 20 ساعة معتمدة. لديك ${ok}.`);$('#certCard').style.opacity=lk?.45:1;$('#dl').disabled=lk;$('#sh').disabled=lk}
+$('#dl').onclick=()=>toast('Certificate saved as PDF (prototype)','تم حفظ الشهادة PDF (نموذج)');$('#sh').onclick=()=>toast('Share link copied (prototype)','تم نسخ رابط المشاركة (نموذج)');
+function renderNgo(){const P=S.logs.filter(l=>l.s==='pen');$('#ngoRows').innerHTML=P.map((l,i)=>`<tr><td>${L('Mariam A.','مريم ع.')}</td><td>${esc(L(l.a,l.aa))}</td><td>${esc(L(l.d,l.da))}</td><td class="n">${l.h}</td><td><button class="btn pri" data-ap="${i}" style="min-height:44px">${L('Approve','اعتماد')}</button> <button class="btn ghost" data-q="${i}" style="min-height:44px">${L('Query','استفسار')}</button></td></tr>`).join('')||`<tr><td colspan="5">${L('Nothing waiting. Ask a volunteer to log hours in Task 3 first.','لا يوجد شيء في الانتظار. سجّل ساعات من المهمة 3 أولًا.')}</td></tr>`;
+  $$('[data-ap]').forEach(b=>b.onclick=()=>{const p=P[b.dataset.ap];if(p)p.s='ok';renderNgo();toast('Hours approved','تم اعتماد الساعات')});$$('[data-q]').forEach(b=>b.onclick=()=>toast('Question sent to volunteer','تم إرسال الاستفسار إلى المتطوع'))}
 $$('[data-ngo]').forEach(b=>b.onclick=()=>{$('#ngo').classList.add('on');renderNgo();$('#ngo').scrollIntoView({behavior:'smooth'})});
 $('#ngoClose').onclick=()=>{$('#ngo').classList.remove('on');go('hours');window.scrollTo({top:0,behavior:'smooth'})};
-$$('[data-jump]').forEach(b=>b.onclick=()=>{const j=b.dataset.jump;if(j==='cert'&&!S.logs.some(l=>l.d==='6 Dec')){S.logs.unshift({a:'Saturday reading class',n:'Nour Foundation',d:'6 Dec',h:3,s:'ok'})}if(j!=='welcome'){S.done=true;if(!S.skills.size)S.skills.add('Teaching')}else{S.done=false}go(j);if(j==='checkin'){clearInterval(S.tick);S.ci=false;$('#ciBtn').textContent='Check in now';$('#timer').textContent='00:00:00';$('#ciState').textContent='You are not checked in yet.'}$('#phone').scrollIntoView({behavior:'smooth',block:'center'})});
-renderList();
+$$('[data-jump]').forEach(b=>b.onclick=()=>{const j=b.dataset.jump;if(j==='cert'&&!S.logs.some(l=>l.d==='6 Dec')){S.logs.unshift({a:'Saturday reading class',aa:'حصة القراءة يوم السبت',n:'Nour Foundation',na:'مؤسسة نور',d:'6 Dec',da:'6 ديسمبر',h:3,s:'ok'})}if(j!=='welcome'){S.done=true;if(!S.skills.size)S.skills.add('Teaching')}else{S.done=false}go(j);if(j==='checkin'){clearInterval(S.tick);S.ci=false;$('#ciBtn').textContent=L('Check in now','سجّل الحضور الآن');$('#timer').textContent='00:00:00';$('#ciState').textContent=L('You are not checked in yet.','لم تسجّل حضورك بعد.')}$('#phone').scrollIntoView({behavior:'smooth',block:'center'})});
+setLang(lang);
 }
 </script>
 </body>
